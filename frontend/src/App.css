@@ -1,0 +1,219 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0f0f1a;
+  color: #e0e0e0;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.dashboard {
+  background: #1a1a2e;
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid #2a2a4a;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 24px;
+}
+
+/* Connection Status */
+.connection-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 32px;
+}
+
+.connection-status.connected {
+  background: rgba(0, 200, 83, 0.15);
+  color: #00c853;
+  border: 1px solid rgba(0, 200, 83, 0.3);
+}
+
+.connection-status.disconnected {
+  background: rgba(255, 82, 82, 0.15);
+  color: #ff5252;
+  border: 1px solid rgba(255, 82, 82, 0.3);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* LED Indicator */
+.led-container {
+  margin: 20px 0 32px;
+}
+
+.led-indicator {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.led-off {
+  background: radial-gradient(circle at 40% 35%, #555, #333);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5), inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.led-on {
+  background: radial-gradient(circle at 40% 35%, #66ff66, #00cc00);
+  box-shadow:
+    0 0 30px rgba(0, 255, 0, 0.4),
+    0 0 60px rgba(0, 255, 0, 0.2),
+    0 0 100px rgba(0, 255, 0, 0.1),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.led-glow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  filter: blur(8px);
+  position: absolute;
+  top: 25%;
+  left: 30%;
+}
+
+.led-label {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #aaa;
+}
+
+.led-on + .led-label,
+.led-container:has(.led-on) .led-label {
+  color: #00cc00;
+}
+
+/* Control Buttons */
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.btn {
+  flex: 1;
+  padding: 14px 8px;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-on {
+  background: linear-gradient(135deg, #00c853, #009624);
+  color: white;
+}
+
+.btn-on:hover:not(:disabled) {
+  background: linear-gradient(135deg, #00e676, #00c853);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 200, 83, 0.4);
+}
+
+.btn-off {
+  background: linear-gradient(135deg, #ff5252, #d32f2f);
+  color: white;
+}
+
+.btn-off:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff6e6e, #ff5252);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 82, 82, 0.4);
+}
+
+.btn-toggle {
+  background: linear-gradient(135deg, #448aff, #2962ff);
+  color: white;
+}
+
+.btn-toggle:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6ea0ff, #448aff);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(68, 138, 255, 0.4);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Last Update */
+.last-update {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .dashboard {
+    padding: 28px 20px;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .led-indicator {
+    width: 100px;
+    height: 100px;
+  }
+}
